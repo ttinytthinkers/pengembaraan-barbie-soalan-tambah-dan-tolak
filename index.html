@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengembaraan Matematik Barbie: Tambah & Tolak (Tahun 1)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF8F3;
+      --pastel-pink: #FFD6E5;
+      --rose-pink: #F472B6;
+      --deep-rose: #DB2777;
+      --apricot: #FDBA74;
+      --peach: #FFEDD5;
+      --sky-soft: #E0F2FE;
+      --mint-soft: #DCFCE7;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #E0F2FE 0%, #FFF8F3 45%, #FFEDD5 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* 3D Button Styling */
+    .btn-3d {
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 0 rgba(190, 24, 93, 0.25), 0 10px 20px rgba(0,0,0,0.08);
+    }
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 rgba(190, 24, 93, 0.28), 0 14px 24px rgba(0,0,0,0.12);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(190, 24, 93, 0.25), 0 4px 8px rgba(0,0,0,0.08);
+    }
+
+    .option-btn {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F8 100%);
+      border: 3px solid #FBCFE8;
+      box-shadow: 0 6px 0 #F9A8D4, 0 8px 16px rgba(244, 114, 182, 0.15);
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #F472B6;
+      background: linear-gradient(180deg, #FFF5F8 0%, #FCE7F3 100%);
+      transform: translateY(-3px);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #F9A8D4;
+    }
+
+    .option-correct {
+      background: linear-gradient(180deg, #DCFCE7 0%, #BBF7D0 100%) !important;
+      border-color: #22C55E !important;
+      box-shadow: 0 6px 0 #16A34A !important;
+      color: #14532D !important;
+    }
+
+    .option-wrong {
+      background: linear-gradient(180deg, #FEE2E2 0%, #FECACA 100%) !important;
+      border-color: #EF4444 !important;
+      box-shadow: 0 6px 0 #DC2626 !important;
+      color: #7F1D1D !important;
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    /* 3D Walking Character Animation */
+    .barbie-actor {
+      transition: left 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95), top 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      will-change: left, top;
+    }
+
+    .barbie-idle {
+      animation: gentleBob 2.2s ease-in-out infinite;
+    }
+
+    .barbie-walking {
+      animation: walkBounce 0.32s ease-in-out infinite;
+    }
+
+    .barbie-walking .leg-left {
+      animation: legSwingL 0.32s ease-in-out infinite alternate;
+      transform-origin: 44px 86px;
+    }
+
+    .barbie-walking .leg-right {
+      animation: legSwingR 0.32s ease-in-out infinite alternate;
+      transform-origin: 56px 86px;
+    }
+
+    .barbie-walking .arm-left {
+      animation: armSwingL 0.32s ease-in-out infinite alternate;
+      transform-origin: 35px 56px;
+    }
+
+    .barbie-walking .arm-right {
+      animation: armSwingR 0.32s ease-in-out infinite alternate;
+      transform-origin: 65px 56px;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translate(-50%, -88%) translateY(0px); }
+      50% { transform: translate(-50%, -88%) translateY(-4px); }
+    }
+
+    @keyframes walkBounce {
+      0%, 100% { transform: translate(-50%, -88%) translateY(0px) rotate(-2deg); }
+      50% { transform: translate(-50%, -88%) translateY(-8px) rotate(2deg); }
+    }
+
+    @keyframes legSwingL {
+      from { transform: rotate(-22deg); }
+      to { transform: rotate(22deg); }
+    }
+    @keyframes legSwingR {
+      from { transform: rotate(22deg); }
+      to { transform: rotate(-22deg); }
+    }
+    @keyframes armSwingL {
+      from { transform: rotate(18deg); }
+      to { transform: rotate(-18deg); }
+    }
+    @keyframes armSwingR {
+      from { transform: rotate(-18deg); }
+      to { transform: rotate(18deg); }
+    }
+
+    /* Crossed out item animation for subtraction */
+    .eaten-item {
+      position: relative;
+      opacity: 0.45;
+      filter: grayscale(40%);
+      transform: scale(0.92);
+    }
+    .eaten-item::after {
+      content: "✕";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #EF4444;
+      font-weight: 900;
+      font-size: 1.5rem;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.9);
+    }
+
+    /* Floating sparkles */
+    @keyframes floatSparkle {
+      0% { transform: translateY(0) scale(0.6); opacity: 1; }
+      100% { transform: translateY(-45px) scale(1.2); opacity: 0; }
+    }
+    .sparkle-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: floatSparkle 0.9s ease-out forwards;
+    }
+
+    /* 3D Card Container */
+    .card-3d {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 3px solid #FCE7F3;
+      box-shadow: 0 12px 32px rgba(219, 39, 119, 0.1), 0 4px 0 #FBCFE8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 flex flex-col justify-between">
+
+  <!-- TOP NAVIGATION / HUD -->
+  <header class="w-full max-w-5xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 bg-white/90 px-3.5 py-2 rounded-2xl border-2 border-pink-200 shadow-sm">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-white font-display font-bold text-lg shadow-inner">
+        B
+      </div>
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-pink-500">DSKP Matematik Tahun 1</div>
+        <div class="font-display font-bold text-sm sm:text-base text-slate-800 leading-tight">Pengembaraan Tambah & Tolak</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Progress Pill -->
+      <div id="hud-progress" class="hidden bg-white/90 px-3.5 py-2 rounded-2xl border-2 border-amber-200 shadow-sm flex items-center gap-2">
+        <span class="text-xs sm:text-sm font-bold text-amber-700">Soalan</span>
+        <span id="question-counter" class="font-display font-bold text-base sm:text-lg text-rose-600">1 / 10</span>
+      </div>
+
+      <!-- Stars Pill -->
+      <div id="hud-stars" class="hidden bg-white/90 px-3.5 py-2 rounded-2xl border-2 border-yellow-300 shadow-sm flex items-center gap-1.5">
+        <span class="text-lg">⭐</span>
+        <span id="star-count" class="font-display font-bold text-base sm:text-lg text-amber-600">0</span>
+      </div>
+
+      <!-- Sound Toggle -->
+      <button id="sound-toggle" aria-label="Tukar Bunyi" class="bg-white/90 hover:bg-pink-50 p-2.5 rounded-2xl border-2 border-pink-200 shadow-sm text-pink-600 transition">
+        <span id="sound-icon" class="text-lg leading-none">🔊</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="w-full max-w-5xl mx-auto px-4 py-2 flex-1 flex flex-col justify-center">
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="card-3d rounded-3xl p-6 sm:p-10 text-center max-w-2xl mx-auto my-4">
+      <div class="inline-flex items-center gap-2 bg-pink-100 text-pink-700 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-4">
+        <span>✨ Kurikulum Standard Sekolah Rendah (DSKP Tahun 1) ✨</span>
+      </div>
+
+      <!-- 3D Stylized Barbie Avatar Preview -->
+      <div class="w-32 h-32 mx-auto mb-4 relative flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-tr from-pink-200 via-amber-100 to-sky-100 rounded-full animate-pulse"></div>
+        <svg viewBox="0 0 120 120" class="w-28 h-28 relative z-10 drop-shadow-md">
+          <defs>
+            <radialGradient id="skinGrad" cx="45%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#FFE5D4"/>
+              <stop offset="100%" stop-color="#F6B89E"/>
+            </radialGradient>
+            <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FEF08A"/>
+              <stop offset="50%" stop-color="#FACC15"/>
+              <stop offset="100%" stop-color="#EAB308"/>
+            </linearGradient>
+            <linearGradient id="dressGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#F472B6"/>
+              <stop offset="100%" stop-color="#DB2777"/>
+            </linearGradient>
+          </defs>
+          <!-- Back Hair -->
+          <path d="M25,45 C18,75 22,102 35,108 L85,108 C98,102 102,75 95,45 Z" fill="url(#hairGrad)"/>
+          <!-- Neck & Shoulders -->
+          <rect x="52" y="72" width="16" height="14" rx="6" fill="url(#skinGrad)"/>
+          <path d="M32,96 C32,84 88,84 88,96 L94,114 L26,114 Z" fill="url(#dressGrad)"/>
+          <!-- Head -->
+          <ellipse cx="60" cy="48" rx="26" ry="28" fill="url(#skinGrad)"/>
+          <!-- Front Hair Bangs & Waves -->
+          <path d="M33,44 C33,20 87,20 87,44 C85,30 70,26 60,32 C48,26 36,32 33,44 Z" fill="url(#hairGrad)"/>
+          <!-- Tiara -->
+          <path d="M44,24 L52,14 L60,21 L68,14 L76,24 Z" fill="#F472B6" stroke="#FFFFFF" stroke-width="1.5"/>
+          <circle cx="60" cy="18" r="2.5" fill="#FEF08A"/>
+          <!-- Eyes -->
+          <ellipse cx="49" cy="48" rx="4.5" ry="5.5" fill="#1E293B"/>
+          <ellipse cx="71" cy="48" rx="4.5" ry="5.5" fill="#1E293B"/>
+          <circle cx="49" cy="48" r="2.5" fill="#0284C7"/>
+          <circle cx="71" cy="48" r="2.5" fill="#0284C7"/>
+          <circle cx="47.5" cy="46.5" r="1.5" fill="#FFFFFF"/>
+          <circle cx="69.5" cy="46.5" r="1.5" fill="#FFFFFF"/>
+          <!-- Rosy Cheeks -->
+          <ellipse cx="42" cy="56" rx="4.5" ry="2.5" fill="#FDA4AF" opacity="0.7"/>
+          <ellipse cx="78" cy="56" rx="4.5" ry="2.5" fill="#FDA4AF" opacity="0.7"/>
+          <!-- Sweet Smile -->
+          <path d="M51,60 Q60,69 69,60" fill="none" stroke="#BE185D" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1 class="font-display text-2xl sm:text-4xl font-bold text-slate-800 mb-3">
+        Pengembaraan Matematik <span class="text-pink-600">Barbie</span>
+      </h1>
+      <p class="text-slate-600 text-base sm:text-lg max-w-lg mx-auto mb-6 leading-relaxed">
+        Jom bantu Barbie melengkapkan <strong>10 stesen</strong> pengembaraan dengan menjawab soalan <strong>Tambah (+)</strong> dan <strong>Tolak (−)</strong>! Setiap jawapan betul akan membawa Barbie berjalan ke stesen seterusnya.
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-md mx-auto mb-7 text-left text-xs sm:text-sm">
+        <div class="bg-pink-50 p-3 rounded-2xl border border-pink-100">
+          <div class="font-bold text-pink-700 mb-0.5">🍎 Visual Objek</div>
+          <div class="text-slate-600">Bilang buah & objek dengan mudah</div>
+        </div>
+        <div class="bg-amber-50 p-3 rounded-2xl border border-amber-100">
+          <div class="font-bold text-amber-700 mb-0.5">🚶‍♀️ 10 Stesen</div>
+          <div class="text-slate-600">Barbie berjalan setiap jawapan tepat</div>
+        </div>
+        <div class="bg-sky-50 p-3 rounded-2xl border border-sky-100 col-span-2 sm:col-span-1">
+          <div class="font-bold text-sky-700 mb-0.5">📘 DSKP Tahun 1</div>
+          <div class="text-slate-600">Asas tambah & tolak lingkungan 50</div>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn-3d bg-gradient-to-r from-pink-500 to-rose-500 text-white font-display font-bold text-xl px-10 py-4 rounded-2xl tracking-wide cursor-pointer">
+        Mula Bermain 🚀
+      </button>
+    </section>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="game-screen" class="hidden flex-col gap-4">
+
+      <!-- 3D JOURNEY PATHWAY BOARD (10 Checkpoints + Walking Barbie) -->
+      <div class="card-3d rounded-3xl p-3 sm:p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between mb-1 px-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-pink-600">Laluan Pengembaraan Barbie</span>
+          <span id="station-label" class="text-xs font-bold text-slate-500">Stesen 1 daripada 10</span>
+        </div>
+
+        <!-- Pathway Container -->
+        <div id="pathway-stage" class="relative w-full h-36 sm:h-44 rounded-2xl bg-gradient-to-b from-sky-100 via-emerald-50 to-amber-100 border-2 border-white shadow-inner overflow-hidden">
+          <!-- Soft Background Decorative Clouds & Hills -->
+          <svg viewBox="0 0 800 180" preserveAspectRatio="none" class="w-full h-full block">
+            <defs>
+              <linearGradient id="hillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#BBF7D0"/>
+                <stop offset="100%" stop-color="#86EFAC"/>
+              </linearGradient>
+              <linearGradient id="roadBorder" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FBCFE8"/>
+                <stop offset="100%" stop-color="#F472B6"/>
+              </linearGradient>
+            </defs>
+            <!-- Soft pastel hills -->
+            <path d="M0,115 Q200,75 400,110 T800,95 L800,180 L0,180 Z" fill="url(#hillGrad)" opacity="0.65"/>
+            <path d="M0,135 Q250,105 500,130 T800,120 L800,180 L0,180 Z" fill="#A7F3D0" opacity="0.8"/>
+
+            <!-- Winding 3D Pathway -->
+            <path id="road-shadow" d="M 55 122 Q 140 72, 225 118 T 395 112 T 565 118 T 745 96" fill="none" stroke="rgba(219, 39, 119, 0.25)" stroke-width="26" stroke-linecap="round"/>
+            <path id="road-main" d="M 55 116 Q 140 66, 225 112 T 395 106 T 565 112 T 745 90" fill="none" stroke="#FFF1F2" stroke-width="22" stroke-linecap="round"/>
+            <path d="M 55 116 Q 140 66, 225 112 T 395 106 T 565 112 T 745 90" fill="none" stroke="#F472B6" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Checkpoint Nodes Container (Populated by JS) -->
+          <div id="checkpoints-layer" class="absolute inset-0 pointer-events-none"></div>
+
+          <!-- 3D Stylized Walking Barbie Character -->
+          <div id="barbie-character" class="barbie-actor barbie-idle absolute z-20 w-16 h-20 sm:w-20 sm:h-24 pointer-events-none" style="left: 7%; top: 64%;">
+            <svg viewBox="0 0 100 120" class="w-full h-full drop-shadow-lg overflow-visible">
+              <defs>
+                <radialGradient id="bSkin" cx="45%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#FFE5D4"/>
+                  <stop offset="100%" stop-color="#F5B094"/>
+                </radialGradient>
+                <linearGradient id="bHair" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="100%" stop-color="#EAB308"/>
+                </linearGradient>
+                <linearGradient id="bDress" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#F472B6"/>
+                  <stop offset="100%" stop-color="#DB2777"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Shadow under feet -->
+              <ellipse cx="50" cy="114" rx="18" ry="5" fill="rgba(0,0,0,0.18)"/>
+
+              <!-- Back Blonde Hair -->
+              <path d="M28,36 C22,62 26,82 36,86 L64,86 C74,82 78,62 72,36 Z" fill="url(#bHair)"/>
+
+              <!-- Legs -->
+              <g class="leg-left">
+                <rect x="40" y="84" width="7" height="24" rx="3.5" fill="url(#bSkin)"/>
+                <path d="M39,104 L48,104 L50,111 L39,111 Z" fill="#EC4899" rx="2"/>
+              </g>
+              <g class="leg-right">
+                <rect x="53" y="84" width="7" height="24" rx="3.5" fill="url(#bSkin)"/>
+                <path d="M52,104 L61,104 L63,111 L52,111 Z" fill="#EC4899" rx="2"/>
+              </g>
+
+              <!-- Arms -->
+              <g class="arm-left">
+                <rect x="30" y="53" width="6" height="22" rx="3" fill="url(#bSkin)" transform="rotate(14 33 53)"/>
+              </g>
+              <g class="arm-right">
+                <rect x="64" y="53" width="6" height="22" rx="3" fill="url(#bSkin)" transform="rotate(-14 67 53)"/>
+              </g>
+
+              <!-- 3D Layered Dress -->
+              <path d="M38,52 L62,52 L70,86 L30,86 Z" fill="url(#bDress)"/>
+              <path d="M30,82 Q50,90 70,82 L72,88 Q50,95 28,88 Z" fill="#FBCFE8"/>
+              <!-- Belt -->
+              <rect x="38" y="64" width="24" height="4" rx="2" fill="#FEF08A"/>
+
+              <!-- Head -->
+              <ellipse cx="50" cy="34" rx="18" ry="19" fill="url(#bSkin)"/>
+              <!-- Front Hair -->
+              <path d="M31,32 C31,14 69,14 69,32 C66,22 57,19 50,24 C42,19 34,22 31,32 Z" fill="url(#bHair)"/>
+              <!-- Crown -->
+              <path d="M40,16 L45,9 L50,14 L55,9 L60,16 Z" fill="#F472B6" stroke="#FFF" stroke-width="1"/>
+
+              <!-- Eyes & Smile -->
+              <circle cx="43" cy="34" r="3.2" fill="#1E293B"/>
+              <circle cx="57" cy="34" r="3.2" fill="#1E293B"/>
+              <circle cx="43" cy="34" r="1.6" fill="#0284C7"/>
+              <circle cx="57" cy="34" r="1.6" fill="#0284C7"/>
+              <circle cx="42" cy="33" r="1" fill="#FFF"/>
+              <circle cx="56" cy="33" r="1" fill="#FFF"/>
+              <ellipse cx="38" cy="39" rx="3" ry="1.6" fill="#FDA4AF" opacity="0.7"/>
+              <ellipse cx="62" cy="39" rx="3" ry="1.6" fill="#FDA4AF" opacity="0.7"/>
+              <path d="M44,42 Q50,48 56,42" fill="none" stroke="#BE185D" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUESTION CARD -->
+      <div class="card-3d rounded-3xl p-5 sm:p-7 flex flex-col gap-4">
+        <!-- Topic Badge & Standard -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="topic-badge" class="bg-pink-100 text-pink-700 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full">
+            Tambah dalam lingkungan 10
+          </span>
+          <span id="operation-type" class="bg-amber-100 text-amber-800 font-bold text-xs px-3 py-1 rounded-full">
+            Operasi Tambah (+)
+          </span>
+        </div>
+
+        <!-- Question Text / Story Problem -->
+        <h2 id="question-text" class="font-display text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+          Berapakah jumlah epal semuanya?
+        </h2>
+
+        <!-- Visual Concrete Objects Board (DSKP Concrete-to-Abstract Aid) -->
+        <div id="visual-board" class="bg-gradient-to-b from-amber-50/80 to-pink-50/70 border-2 border-dashed border-pink-200 rounded-2xl p-4 min-h-[105px] flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+          <!-- Populated dynamically with apples, strawberries, cupcakes, ten-frames, etc. -->
+        </div>
+
+        <!-- Math Equation Display -->
+        <div id="equation-box" class="bg-white border-2 border-pink-100 rounded-2xl py-3 px-5 text-center shadow-sm">
+          <span id="equation-text" class="font-display text-3xl sm:text-4xl font-bold tracking-wider text-rose-600">
+            3 + 2 = ?
+          </span>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="feedback-box" class="hidden rounded-2xl p-4 border-2 transition-all">
+          <div class="flex items-start gap-3">
+            <span id="feedback-icon" class="text-2xl">🎉</span>
+            <div>
+              <div id="feedback-title" class="font-display font-bold text-lg">Syabas! Jawapan tepat!</div>
+              <p id="feedback-explanation" class="text-sm sm:text-base mt-0.5">3 epal ditambah 2 epal menjadi 5 epal semuanya.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multiple Choice Options Grid -->
+        <div id="options-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-1">
+          <!-- Buttons injected by JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- VICTORY / END SCREEN -->
+    <section id="end-screen" class="hidden card-3d rounded-3xl p-6 sm:p-10 text-center max-w-2xl mx-auto my-4">
+      <div class="text-5xl sm:text-6xl mb-3">👑🎉⭐</div>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-pink-600 mb-2">
+        Tahniah! Kamu Hebat!
+      </h2>
+      <p class="text-slate-600 text-base sm:text-lg mb-6">
+        Barbie telah berjaya sampai ke Istana Impian dengan bantuan kepintaran matematik kamu!
+      </p>
+
+      <div class="bg-gradient-to-r from-pink-50 via-amber-50 to-pink-50 border-2 border-pink-200 rounded-3xl p-5 mb-6 max-w-md mx-auto">
+        <div class="text-sm font-bold uppercase tracking-wider text-pink-500 mb-1">Markah & Bintang Terkumpul</div>
+        <div class="font-display text-4xl sm:text-5xl font-bold text-amber-500 mb-2">
+          <span id="final-stars">10</span> / 10 ⭐
+        </div>
+        <p id="final-message" class="text-sm font-semibold text-slate-700">
+          Cemerlang! Kamu menguasai operasi tambah dan tolak Tahun 1!
+        </p>
+      </div>
+
+      <button id="restart-btn" class="btn-3d bg-gradient-to-r from-pink-500 to-rose-500 text-white font-display font-bold text-xl px-9 py-4 rounded-2xl cursor-pointer">
+        Main Semula 🔄
+      </button>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 py-3 px-4">
+    Permainan Pendidikan Interaktif • Matematik Tahun 1 (DSKP Malaysia)
+  </footer>
+
+  <script>
+    /**
+     * Web Audio API Sound Effects Synthesizer
+     * No external audio files required; generates pleasant child-friendly tones.
+     */
+    class SoundFX {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, type, duration, startTimeOffset = 0, vol = 0.15) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + startTimeOffset;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      playCorrect() {
+        // Cheerful ascending chime
+        this.playTone(523.25, 'sine', 0.22, 0, 0.18);     // C5
+        this.playTone(659.25, 'sine', 0.22, 0.1, 0.18);   // E5
+        this.playTone(783.99, 'sine', 0.35, 0.2, 0.2);    // G5
+        this.playTone(1046.50, 'triangle', 0.45, 0.3, 0.14); // C6
+      }
+
+      playWrong() {
+        // Gentle low boop (non-punitive)
+        this.playTone(260, 'sine', 0.22, 0, 0.14);
+        this.playTone(210, 'sine', 0.28, 0.14, 0.14);
+      }
+
+      playStep() {
+        // Soft footstep pop
+        this.playTone(420, 'sine', 0.08, 0, 0.06);
+      }
+
+      playVictory() {
+        // Celebratory fanfare
+        const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+        const times = [0, 0.12, 0.24, 0.36, 0.55, 0.70];
+        notes.forEach((n, idx) => {
+          this.playTone(n, 'triangle', 0.35, times[idx], 0.18);
+        });
+      }
+    }
+
+    const sfx = new SoundFX();
+
+    /**
+     * DSKP Matematik Tahun 1 Curriculum Questions (10 Structured Stations)
+     * Progresses systematically from concrete objects within 10 -> within 20 -> within 50 & problem solving.
+     */
+    const QUESTIONS = [
+      {
+        id: 1,
+        topic: "Tambah dalam lingkungan 10",
+        opType: "Operasi Tambah (+)",
+        prompt: "Barbie ada 3 biji epal merah dan tambah lagi 2 biji epal. Berapakah jumlah epal semuanya?",
+        equation: "3 + 2 = ?",
+        visualType: "add-objects",
+        icon: "🍎",
+        groupA: 3,
+        groupB: 2,
+        options: [4, 5, 6, 7],
+        answer: 5,
+        explanation: "3 epal ditambah 2 epal menjadi 5 epal semuanya! (3 + 2 = 5)"
+      },
+      {
+        id: 2,
+        topic: "Tolak dalam lingkungan 10",
+        opType: "Operasi Tolak (−)",
+        prompt: "Ada 4 biji strawberi di atas pinggan. 1 biji telah dimakan ulat. Berapakah baki strawberi?",
+        equation: "4 − 1 = ?",
+        visualType: "sub-objects",
+        icon: "🍓",
+        total: 4,
+        removed: 1,
+        options: [2, 3, 4, 5],
+        answer: 3,
+        explanation: "4 strawberi tolak 1 yang dimakan ulat, bakinya tinggal 3 strawberi! (4 − 1 = 3)"
+      },
+      {
+        id: 3,
+        topic: "Tambah dalam lingkungan 10",
+        opType: "Operasi Tambah (+)",
+        prompt: "Barbie membakar 5 kek cawan dan membuat 4 kek cawan lagi. Berapa jumlah kek cawan?",
+        equation: "5 + 4 = ?",
+        visualType: "add-objects",
+        icon: "🧁",
+        groupA: 5,
+        groupB: 4,
+        options: [8, 9, 10, 7],
+        answer: 9,
+        explanation: "5 kek cawan tambah 4 kek cawan menjadi 9 kek cawan! (5 + 4 = 9)"
+      },
+      {
+        id: 4,
+        topic: "Tolak dalam lingkungan 10",
+        opType: "Operasi Tolak (−)",
+        prompt: "Di taman Barbie ada 8 kuntum bunga. 3 kuntum telah dipetik. Berapa kuntum bunga yang tinggal?",
+        equation: "8 − 3 = ?",
+        visualType: "sub-objects",
+        icon: "🌸",
+        total: 8,
+        removed: 3,
+        options: [4, 5, 6, 11],
+        answer: 5,
+        explanation: "8 bunga tolak 3 bunga yang dipetik tinggal 5 kuntum bunga! (8 − 3 = 5)"
+      },
+      {
+        id: 5,
+        topic: "Tambah dalam lingkungan 20 (Tanpa mengumpul semula)",
+        opType: "Operasi Tambah (+)",
+        prompt: "Kira jumlah bintang: 12 bintang ditambah dengan 5 bintang lagi.",
+        equation: "12 + 5 = ?",
+        visualType: "ten-frame-add",
+        icon: "⭐",
+        groupA: 12,
+        groupB: 5,
+        options: [16, 17, 18, 15],
+        answer: 17,
+        explanation: "10 dan 2 (12) ditambah 5 menjadi 17 bintang! (12 + 5 = 17)"
+      },
+      {
+        id: 6,
+        topic: "Tolak dalam lingkungan 20 (Tanpa mengumpul semula)",
+        opType: "Operasi Tolak (−)",
+        prompt: "Ada 16 ekor rama-rama cantik. 4 ekor terbang pergi. Berapa ekor rama-rama yang masih ada?",
+        equation: "16 − 4 = ?",
+        visualType: "sub-objects-compact",
+        icon: "🦋",
+        total: 16,
+        removed: 4,
+        options: [11, 12, 13, 14],
+        answer: 12,
+        explanation: "16 rama-rama tolak 4 yang terbang pergi, bakinya ialah 12 ekor! (16 − 4 = 12)"
+      },
+      {
+        id: 7,
+        topic: "Tambah dalam lingkungan 20 (Mengumpul semula)",
+        opType: "Operasi Tambah (+)",
+        prompt: "Barbie mengumpul 8 biji guli biru dan 7 biji guli merah jambu. Berapa jumlah guli semuanya?",
+        equation: "8 + 7 = ?",
+        visualType: "add-objects-compact",
+        icon: "🔮",
+        groupA: 8,
+        groupB: 7,
+        options: [14, 15, 16, 13],
+        answer: 15,
+        explanation: "8 + 2 = 10, kemudian tambah baki 5 menjadi 15! (8 + 7 = 15)"
+      },
+      {
+        id: 8,
+        topic: "Tolak dalam lingkungan 20 (Mengumpul semula)",
+        opType: "Operasi Tolak (−)",
+        prompt: "Terdapat 14 biji belon di majlis Barbie. 6 biji belon telah diberikan kepada kanak-kanak. Berapa baki belon?",
+        equation: "14 − 6 = ?",
+        visualType: "sub-objects-compact",
+        icon: "🎈",
+        total: 14,
+        removed: 6,
+        options: [7, 8, 9, 10],
+        answer: 8,
+        explanation: "14 belon tolak 6 belon meninggalkan 8 biji belon! (14 − 6 = 8)"
+      },
+      {
+        id: 9,
+        topic: "Tambah dalam lingkungan 50",
+        opType: "Operasi Tambah (+)",
+        prompt: "Barbie ada 23 pelekat hati. Dia membeli 4 pelekat hati lagi. Berapakah jumlah pelekat Barbie sekarang?",
+        equation: "23 + 4 = ?",
+        visualType: "place-value-add",
+        tensA: 2,
+        onesA: 3,
+        onesB: 4,
+        options: [26, 27, 28, 37],
+        answer: 27,
+        explanation: "2 puluh dan (3 sa + 4 sa = 7 sa) menjadi 27 pelekat! (23 + 4 = 27)"
+      },
+      {
+        id: 10,
+        topic: "Penyelesaian Masalah (Lingkungan 50)",
+        opType: "Operasi Tolak (−)",
+        prompt: "Barbie ada 25 riben cantik. Dia memberi 5 riben kepada kawannya. Berapakah baki riben Barbie?",
+        equation: "25 − 5 = ?",
+        visualType: "place-value-sub",
+        tensA: 2,
+        onesA: 5,
+        removedOnes: 5,
+        options: [15, 20, 21, 30],
+        answer: 20,
+        explanation: "25 riben tolak 5 riben ialah 20 riben! Tahniah, stesen terakhir berjaya! (25 − 5 = 20)"
+      }
+    ];
+
+    // Coordinates (%) for the 10 checkpoints + Final Castle along the winding SVG path
+    const STATION_COORDS = [
+      { x: 7,  y: 64 }, // Q1
+      { x: 16, y: 47 }, // Q2
+      { x: 25, y: 58 }, // Q3
+      { x: 34, y: 65 }, // Q4
+      { x: 43, y: 52 }, // Q5
+      { x: 52, y: 60 }, // Q6
+      { x: 61, y: 64 }, // Q7
+      { x: 70, y: 50 }, // Q8
+      { x: 79, y: 59 }, // Q9
+      { x: 87, y: 54 }, // Q10
+      { x: 94, y: 48 }  // Finish Castle
+    ];
+
+    // Game State
+    let currentIdx = 0;
+    let stars = 0;
+    let firstTry = true;
+    let isTransitioning = false;
+
+    // DOM Elements
+    const startScreen = document.getElementById('start-screen');
+    const gameScreen = document.getElementById('game-screen');
+    const endScreen = document.getElementById('end-screen');
+    const hudProgress = document.getElementById('hud-progress');
+    const hudStars = document.getElementById('hud-stars');
+    const questionCounter = document.getElementById('question-counter');
+    const starCount = document.getElementById('star-count');
+    const stationLabel = document.getElementById('station-label');
+    const checkpointsLayer = document.getElementById('checkpoints-layer');
+    const barbieChar = document.getElementById('barbie-character');
+    const pathwayStage = document.getElementById('pathway-stage');
+
+    const topicBadge = document.getElementById('topic-badge');
+    const operationType = document.getElementById('operation-type');
+    const questionText = document.getElementById('question-text');
+    const visualBoard = document.getElementById('visual-board');
+    const equationText = document.getElementById('equation-text');
+    const feedbackBox = document.getElementById('feedback-box');
+    const feedbackIcon = document.getElementById('feedback-icon');
+    const feedbackTitle = document.getElementById('feedback-title');
+    const feedbackExplanation = document.getElementById('feedback-explanation');
+    const optionsGrid = document.getElementById('options-grid');
+
+    // Sound toggle
+    document.getElementById('sound-toggle').addEventListener('click', () => {
+      sfx.enabled = !sfx.enabled;
+      document.getElementById('sound-icon').textContent = sfx.enabled ? '🔊' : '🔇';
+      if (sfx.enabled) sfx.playStep();
+    });
+
+    // Render the 10 Checkpoints + Dream Castle on the board
+    function renderCheckpoints() {
+      checkpointsLayer.innerHTML = '';
+      STATION_COORDS.forEach((pt, idx) => {
+        const isCastle = idx === 10;
+        const node = document.createElement('div');
+        node.id = `checkpoint-${idx}`;
+        node.style.left = `${pt.x}%`;
+        node.style.top = `${pt.y}%`;
+        node.style.transform = 'translate(-50%, -50%)';
+
+        if (isCastle) {
+          node.className = 'absolute flex flex-col items-center';
+          node.innerHTML = `
+            <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-amber-300 to-pink-500 border-2 border-white shadow-md flex items-center justify-center text-lg sm:text-xl">
+              🏰
+            </div>
+            <span class="text-[10px] font-bold bg-white/90 text-pink-700 px-1.5 rounded-full shadow-sm mt-0.5">Tamat</span>
+          `;
+        } else {
+          const completed = idx < currentIdx;
+          const active = idx === currentIdx;
+          node.className = `absolute w-6 h-6 sm:w-7 sm:h-7 rounded-full border-2 flex items-center justify-center font-display font-bold text-xs transition-all duration-300 ${
+            completed
+              ? 'bg-emerald-400 border-white text-white shadow'
+              : active
+              ? 'bg-pink-500 border-yellow-200 text-white scale-110 ring-4 ring-pink-300/60 shadow-md'
+              : 'bg-white border-pink-300 text-pink-600 shadow-sm'
+          }`;
+          node.textContent = completed ? '✓' : (idx + 1);
+        }
+
+        checkpointsLayer.appendChild(node);
+      });
+    }
+
+    // Move Barbie smoothly to target station index
+    function moveBarbieToStation(stationIndex, animateWalk = true) {
+      const target = STATION_COORDS[stationIndex] || STATION_COORDS[0];
+      if (animateWalk) {
+        barbieChar.classList.remove('barbie-idle');
+        barbieChar.classList.add('barbie-walking');
+        sfx.playStep();
+        setTimeout(() => sfx.playStep(), 350);
+        setTimeout(() => sfx.playStep(), 700);
+
+        setTimeout(() => {
+          barbieChar.classList.remove('barbie-walking');
+          barbieChar.classList.add('barbie-idle');
+        }, 1100);
+      }
+
+      barbieChar.style.left = `${target.x}%`;
+      barbieChar.style.top = `${target.y}%`;
+    }
+
+    // Spawn celebratory sparkles around Barbie
+    function spawnSparkles(xPercent, yPercent) {
+      const emojis = ['✨', '💖', '⭐', '🌸'];
+      for (let i = 0; i < 8; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle-particle text-lg sm:text-xl z-30';
+        sp.textContent = emojis[i % emojis.length];
+        const offsetX = (Math.random() - 0.5) * 60;
+        const offsetY = (Math.random() - 0.5) * 30;
+        sp.style.left = `calc(${xPercent}% + ${offsetX}px)`;
+        sp.style.top = `calc(${yPercent}% - 25px + ${offsetY}px)`;
+        pathwayStage.appendChild(sp);
+        setTimeout(() => sp.remove(), 950);
+      }
+    }
+
+    // Render Concrete Visual Objects based on DSKP learning progression
+    function renderVisualAid(q) {
+      visualBoard.innerHTML = '';
+
+      if (q.visualType === 'add-objects' || q.visualType === 'add-objects-compact') {
+        const sizeClass = q.visualType === 'add-objects-compact' ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl';
+        const boxA = document.createElement('div');
+        boxA.className = 'flex flex-wrap justify-center gap-1.5 bg-white px-3.5 py-2.5 rounded-2xl border border-pink-200 shadow-sm max-w-[220px]';
+        for (let i = 0; i < q.groupA; i++) {
+          const span = document.createElement('span');
+          span.className = `${sizeClass} drop-shadow-sm`;
+          span.textContent = q.icon;
+          boxA.appendChild(span);
+        }
+
+        const plusSign = document.createElement('div');
+        plusSign.className = 'font-display font-bold text-2xl sm:text-3xl text-pink-500 px-1';
+        plusSign.textContent = '+';
+
+        const boxB = document.createElement('div');
+        boxB.className = 'flex flex-wrap justify-center gap-1.5 bg-white px-3.5 py-2.5 rounded-2xl border border-pink-200 shadow-sm max-w-[220px]';
+        for (let i = 0; i < q.groupB; i++) {
+          const span = document.createElement('span');
+          span.className = `${sizeClass} drop-shadow-sm`;
+          span.textContent = q.icon;
+          boxB.appendChild(span);
+        }
+
+        visualBoard.appendChild(boxA);
+        visualBoard.appendChild(plusSign);
+        visualBoard.appendChild(boxB);
+      }
+      else if (q.visualType === 'sub-objects' || q.visualType === 'sub-objects-compact') {
+        const sizeClass = q.visualType === 'sub-objects-compact' ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl';
+        const container = document.createElement('div');
+        container.className = 'flex flex-wrap justify-center gap-2 bg-white px-4 py-3 rounded-2xl border border-pink-200 shadow-sm max-w-md';
+
+        const keepCount = q.total - q.removed;
+        for (let i = 0; i < q.total; i++) {
+          const item = document.createElement('span');
+          item.className = `${sizeClass} inline-flex items-center justify-center transition-all ${i >= keepCount ? 'eaten-item' : 'drop-shadow-sm'}`;
+          item.textContent = q.icon;
+          container.appendChild(item);
+        }
+        visualBoard.appendChild(container);
+      }
+      else if (q.visualType === 'ten-frame-add') {
+        // Group of 10 + 2 + 5 for DSKP place-value intuition
+        const tenGroup = document.createElement('div');
+        tenGroup.className = 'bg-white p-2.5 rounded-2xl border-2 border-amber-300 shadow-sm';
+        tenGroup.innerHTML = `<div class="text-[11px] font-bold text-amber-700 text-center mb-1">10 Bintang</div>`;
+        const grid10 = document.createElement('div');
+        grid10.className = 'grid grid-cols-5 gap-1 text-xl sm:text-2xl';
+        for (let i = 0; i < 10; i++) grid10.innerHTML += `<span>${q.icon}</span>`;
+        tenGroup.appendChild(grid10);
+
+        const twoGroup = document.createElement('div');
+        twoGroup.className = 'bg-white p-2.5 rounded-2xl border border-pink-200 shadow-sm';
+        twoGroup.innerHTML = `<div class="text-[11px] font-bold text-pink-600 text-center mb-1">+ 2</div><div class="flex gap-1 text-xl sm:text-2xl"><span>${q.icon}</span><span>${q.icon}</span></div>`;
+
+        const plus = document.createElement('div');
+        plus.className = 'font-display font-bold text-2xl text-pink-500';
+        plus.textContent = '+';
+
+        const fiveGroup = document.createElement('div');
+        fiveGroup.className = 'bg-white p-2.5 rounded-2xl border border-sky-200 shadow-sm';
+        fiveGroup.innerHTML = `<div class="text-[11px] font-bold text-sky-600 text-center mb-1">5 Bintang</div>`;
+        const row5 = document.createElement('div');
+        row5.className = 'flex gap-1 text-xl sm:text-2xl';
+        for (let i = 0; i < 5; i++) row5.innerHTML += `<span>${q.icon}</span>`;
+        fiveGroup.appendChild(row5);
+
+        visualBoard.appendChild(tenGroup);
+        visualBoard.appendChild(twoGroup);
+        visualBoard.appendChild(plus);
+        visualBoard.appendChild(fiveGroup);
+      }
+      else if (q.visualType === 'place-value-add' || q.visualType === 'place-value-sub') {
+        // Tens rods (Puluh) & Ones cubes (Sa) per DSKP Tahun 1
+        const tensBox = document.createElement('div');
+        tensBox.className = 'bg-white px-3.5 py-2.5 rounded-2xl border border-pink-200 shadow-sm text-center';
+        tensBox.innerHTML = `<div class="text-xs font-bold text-pink-600 mb-1.5">Puluh (20)</div>`;
+        const rods = document.createElement('div');
+        rods.className = 'flex gap-2 justify-center';
+        for (let t = 0; t < q.tensA; t++) {
+          rods.innerHTML += `<div class="px-2 py-1 bg-pink-400 text-white font-display font-bold text-xs rounded-lg shadow-sm">10</div>`;
+        }
+        tensBox.appendChild(rods);
+
+        const onesBox = document.createElement('div');
+        onesBox.className = 'bg-white px-3.5 py-2.5 rounded-2xl border border-amber-200 shadow-sm text-center';
+        onesBox.innerHTML = `<div class="text-xs font-bold text-amber-700 mb-1.5">Sa</div>`;
+        const cubes = document.createElement('div');
+        cubes.className = 'flex flex-wrap gap-1.5 justify-center items-center';
+
+        if (q.visualType === 'place-value-add') {
+          for (let o = 0; o < q.onesA; o++) {
+            cubes.innerHTML += `<span class="w-6 h-6 rounded-md bg-amber-300 text-amber-900 font-bold text-xs flex items-center justify-center">1</span>`;
+          }
+          cubes.innerHTML += `<span class="font-bold text-pink-500 mx-1">+</span>`;
+          for (let o = 0; o < q.onesB; o++) {
+            cubes.innerHTML += `<span class="w-6 h-6 rounded-md bg-sky-300 text-sky-900 font-bold text-xs flex items-center justify-center">1</span>`;
+          }
+        } else {
+          for (let o = 0; o < q.onesA; o++) {
+            cubes.innerHTML += `<span class="w-6 h-6 rounded-md bg-amber-300 text-amber-900 font-bold text-xs flex items-center justify-center eaten-item">1</span>`;
+          }
+        }
+        onesBox.appendChild(cubes);
+
+        visualBoard.appendChild(tensBox);
+        visualBoard.appendChild(onesBox);
+      }
+    }
+
+    // Load a question into the UI
+    function loadQuestion(index) {
+      const q = QUESTIONS[index];
+      firstTry = true;
+      isTransitioning = false;
+
+      // Update HUD
+      questionCounter.textContent = `${index + 1} / ${QUESTIONS.length}`;
+      stationLabel.textContent = `Stesen ${index + 1} daripada ${QUESTIONS.length}`;
+      topicBadge.textContent = q.topic;
+      operationType.textContent = q.opType;
+      questionText.textContent = q.prompt;
+      equationText.textContent = q.equation;
+
+      // Hide feedback
+      feedbackBox.classList.add('hidden');
+
+      // Render visuals & checkpoints
+      renderVisualAid(q);
+      renderCheckpoints();
+
+      // Render Multiple Choice Options
+      optionsGrid.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn font-display font-bold text-2xl sm:text-3xl text-slate-800 py-4 rounded-2xl cursor-pointer';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => handleAnswer(opt, btn));
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    // Handle Answer Click
+    function handleAnswer(selectedValue, btnElement) {
+      if (isTransitioning) return;
+      const q = QUESTIONS[currentIdx];
+
+      if (selectedValue === q.answer) {
+        isTransitioning = true;
+        sfx.playCorrect();
+        btnElement.classList.add('option-correct');
+
+        // Disable all buttons
+        Array.from(optionsGrid.children).forEach(b => b.disabled = true);
+
+        // Award star if solved on first attempt (or give encouraging credit)
+        if (firstTry) {
+          stars++;
+          starCount.textContent = stars;
+        }
+
+        // Update Equation with solved answer
+        equationText.textContent = q.equation.replace('?', q.answer);
+
+        // Show Positive Feedback
+        feedbackBox.className = 'rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-300 text-emerald-900 block';
+        feedbackIcon.textContent = '🌟';
+        feedbackTitle.textContent = 'Syabas! Jawapan tepat!';
+        feedbackExplanation.textContent = q.explanation;
+
+        // Celebrate and walk Barbie to the next checkpoint!
+        const nextStation = currentIdx + 1;
+        const currentPos = STATION_COORDS[currentIdx];
+        spawnSparkles(currentPos.x, currentPos.y);
+
+        setTimeout(() => {
+          moveBarbieToStation(nextStation, true);
+        }, 450);
+
+        // Advance to next question or Victory screen after walk finishes
+        setTimeout(() => {
+          currentIdx++;
+          if (currentIdx < QUESTIONS.length) {
+            loadQuestion(currentIdx);
+          } else {
+            renderCheckpoints();
+            showEndScreen();
+          }
+        }, 2100);
+
+      } else {
+        // Incorrect attempt - gentle encouragement to try again
+        firstTry = false;
+        sfx.playWrong();
+        btnElement.classList.add('option-wrong');
+        btnElement.disabled = true;
+
+        feedbackBox.className = 'rounded-2xl p-4 border-2 bg-amber-50 border-amber-300 text-amber-900 block';
+        feedbackIcon.textContent = '💡';
+        feedbackTitle.textContent = 'Hampir tepat! Cuba lagi ya!';
+        feedbackExplanation.textContent = 'Bilang semula gambar di atas dengan teliti, kamu pasti boleh!';
+      }
+    }
+
+    function showEndScreen() {
+      sfx.playVictory();
+      gameScreen.classList.add('hidden');
+      gameScreen.classList.remove('flex');
+      endScreen.classList.remove('hidden');
+
+      document.getElementById('final-stars').textContent = stars;
+      const finalMsg = document.getElementById('final-message');
+      if (stars === 10) {
+        finalMsg.textContent = 'Sempurna 10/10! Kamu memang juara Matematik Tahun 1!';
+      } else if (stars >= 7) {
+        finalMsg.textContent = 'Bagus sekali! Kamu sudah sangat mahir mengira tambah dan tolak!';
+      } else {
+        finalMsg.textContent = 'Syabas kerana berjaya menamatkan semua 10 stesen bersama Barbie!';
+      }
+    }
+
+    function startGame() {
+      sfx.init();
+      sfx.playCorrect();
+      currentIdx = 0;
+      stars = 0;
+      starCount.textContent = '0';
+
+      startScreen.classList.add('hidden');
+      endScreen.classList.add('hidden');
+      gameScreen.classList.remove('hidden');
+      gameScreen.classList.add('flex');
+      hudProgress.classList.remove('hidden');
+      hudStars.classList.remove('hidden');
+
+      moveBarbieToStation(0, false);
+      loadQuestion(0);
+    }
+
+    document.getElementById('start-btn').addEventListener('click', startGame);
+    document.getElementById('restart-btn').addEventListener('click', startGame);
+  </script>
+</body>
+</html>
